@@ -9,7 +9,7 @@ Skill: translate-retro-game (Claude Code: plugin, enabled in .claude/settings.js
 - Warp:     `python -X utf8 $SKILL/scripts/emu.py build/gensan_en.sfc --out work/qa/warp --script tools/debug/warp.lua --var "SCENE='<name>'" --frames 2000 --sheet` (scenes: `tools/debug/scenes.lua`, live ~f1370; `--var ADV=40` pages text; never ask the user to play to a scene). All scenes + states: `python -X utf8 tools/debug/run_all.py [ROM]`
 - Marker/tour/fit: `build.py --marker`; `python -X utf8 tools/debug/tour.py [ROM]` (16 text scenes -> sheets); `python -X utf8 tools/fit.py "text" --box panel` (budgets `data/windows.json`)
 - Release:  `python -X utf8 tools/release.py` (patch + verify; never publish without the user) [phase 9]
-- Clean:    `python -X utf8 tools/clean.py` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
+- Clean:    `python -X utf8 "$(python tools/skill.py)/scripts/clean.py"` (published projects: lists rebuildable/downloadable files; `--yes` deletes)
 
 ## Paths
 - Original ROM: `rom/Ganbare! Daiku no Gen-san (Japan).sfc` (1 MiB, no header; gitignored; SHA-1 in `rom.sha1`, checked by `tools/check_rom.py`). Emulator: this repo's own copy in `tools/mesen/` (MesenCE 2.2.1, https://github.com/nesdev-org/MesenCE/releases/download/2.2.1/Mesen_2.2.1_Windows.zip, via `fetch_emu.py mesen`; gitignored; settings in `tools/emu-config/`). Savestates: `work/states/`.
